@@ -1,0 +1,24 @@
+# Maven / Java build output
+target/
+*.class
+*.jar
+*.war
+
+# NetBeans
+nbproject/private/
+nbbuild/
+dist/
+nbdist/
+.nb-gradle/
+
+# IDE/editor
+.idea/
+.vscode/
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Local database secrets (do not commit real credentials)
+src/main/resources/db.properties
+

@@ -1,0 +1,4 @@
+db.url=jdbc:mysql://localhost:3306/hostel_management?useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=Africa/Nairobi
+db.username=your_mysql_username
+db.password=your_mysql_password
+
