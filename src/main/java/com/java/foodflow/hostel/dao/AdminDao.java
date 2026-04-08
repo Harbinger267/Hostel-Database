@@ -120,6 +120,18 @@ public class AdminDao {
         }
     }
 
+    public void updatePaymentDetails(int paymentId, String paymentMethod, String paymentStatus) throws SQLException {
+        String sql = "UPDATE payments SET payment_method = ?, payment_status = ? WHERE payment_id = ?";
+
+        try (Connection connection = DatabaseConnection.getConnection();
+             PreparedStatement statement = connection.prepareStatement(sql)) {
+            statement.setString(1, paymentMethod);
+            statement.setString(2, paymentStatus);
+            statement.setInt(3, paymentId);
+            statement.executeUpdate();
+        }
+    }
+
     public List<Map<String, Object>> fetchStudents() throws SQLException {
         String sql = "SELECT s.reg_no, u.user_id, u.name, s.course, u.phone, r.role_name "
                 + "FROM students s "

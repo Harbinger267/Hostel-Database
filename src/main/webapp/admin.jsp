@@ -66,6 +66,7 @@
         <button type="button" class="menu-btn active" data-panel="panel-add-student">Add Student</button>
         <button type="button" class="menu-btn" data-panel="panel-add-booking">Add Booking</button>
         <button type="button" class="menu-btn" data-panel="panel-update-booking">Update Booking</button>
+        <button type="button" class="menu-btn" data-panel="panel-update-payment">Update Payment</button>
         <button type="button" class="menu-btn" data-panel="panel-delete-payment">Delete Payment</button>
         <a class="menu-link" href="<%=request.getContextPath()%>/records">View Current Data</a>
     </div>
@@ -124,9 +125,32 @@
         </form>
     </div>
 
+    <div id="panel-update-payment" class="panel">
+        <h2>Update Payment Method/Status</h2>
+        <form action="<%=request.getContextPath()%>/admin" method="post">
+            <input type="hidden" name="action" value="updatePaymentDetails">
+            <label>Payment ID</label><input type="number" name="updatePaymentId" min="1" required>
+            <label>Payment Method</label>
+            <select name="paymentMethod" required>
+                <option value="MOBILE_MONEY">MOBILE_MONEY</option>
+                <option value="BANK">BANK</option>
+                <option value="CARD">CARD</option>
+                <option value="CASH">CASH</option>
+            </select>
+            <label>Payment Status</label>
+            <select name="paymentStatus" required>
+                <option value="PENDING">PENDING</option>
+                <option value="PARTIAL">PARTIAL</option>
+                <option value="PAID">PAID</option>
+                <option value="FAILED">FAILED</option>
+            </select>
+            <button class="submit-btn" type="submit">Update Payment</button>
+        </form>
+    </div>
+
     <div id="panel-delete-payment" class="panel">
         <h2>Delete Payment</h2>
-        <form action="<%=request.getContextPath()%>/admin" method="post">
+        <form id="delete-payment-form" action="<%=request.getContextPath()%>/admin" method="post">
             <input type="hidden" name="action" value="deletePayment">
             <label>Payment ID</label><input type="number" name="deletePaymentId" min="1" required>
             <button class="submit-btn danger" type="submit">Delete Payment</button>
@@ -149,6 +173,16 @@
             }
         });
     });
+
+    const deleteForm = document.getElementById('delete-payment-form');
+    if (deleteForm) {
+        deleteForm.addEventListener('submit', (event) => {
+            const proceed = window.confirm('Are you sure you want to delete this payment?');
+            if (!proceed) {
+                event.preventDefault();
+            }
+        });
+    }
 </script>
 </body>
 </html>

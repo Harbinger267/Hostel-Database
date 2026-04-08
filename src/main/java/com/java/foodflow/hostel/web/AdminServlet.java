@@ -23,6 +23,8 @@ public class AdminServlet extends HttpServlet {
     private static final Pattern REG_NO_PATTERN = Pattern.compile("^[A-Za-z0-9/\\-]{4,25}$");
     private static final Pattern ACADEMIC_YEAR_PATTERN = Pattern.compile("^\\d{4}/\\d{4}$");
     private static final Set<String> BOOKING_STATUSES = Set.of("PENDING", "CONFIRMED", "CANCELLED", "COMPLETED");
+    private static final Set<String> PAYMENT_METHODS = Set.of("MOBILE_MONEY", "BANK", "CARD", "CASH");
+    private static final Set<String> PAYMENT_STATUSES = Set.of("PENDING", "PARTIAL", "PAID", "FAILED");
     private static final Set<String> GENDERS = Set.of("M", "F", "MALE", "FEMALE", "OTHER");
 
     @Override
@@ -58,6 +60,9 @@ public class AdminServlet extends HttpServlet {
             } else if ("updateBookingStatus".equals(action)) {
                 handleUpdateBookingStatus(request);
                 session.setAttribute("flash", "Booking status updated successfully.");
+            } else if ("updatePaymentDetails".equals(action)) {
+                handleUpdatePaymentDetails(request);
+                session.setAttribute("flash", "Payment details updated successfully.");
             } else if ("deletePayment".equals(action)) {
                 handleDeletePayment(request);
                 session.setAttribute("flash", "Payment deleted successfully.");
@@ -116,6 +121,13 @@ public class AdminServlet extends HttpServlet {
         adminDao.deletePayment(paymentId);
     }
 
+    private void handleUpdatePaymentDetails(HttpServletRequest request) throws SQLException {
+        int paymentId = parsePositiveInt(required(request, "updatePaymentId"), "Payment ID");
+        String paymentMethod = validateAllowedValue(required(request, "paymentMethod"), "Payment method", PAYMENT_METHODS);
+        String paymentStatus = validateAllowedValue(required(request, "paymentStatus"), "Payment status", PAYMENT_STATUSES);
+        adminDao.updatePaymentDetails(paymentId, paymentMethod, paymentStatus);
+    }
+
     private String value(HttpServletRequest request, String key) {
         String raw = request.getParameter(key);
         return raw == null ? "" : raw.trim();
@@ -162,6 +174,14 @@ public class AdminServlet extends HttpServlet {
         String normalized = status.trim().toUpperCase();
         if (!BOOKING_STATUSES.contains(normalized)) {
             throw new IllegalArgumentException("Invalid booking status.");
+        }
+        return normalized;
+    }
+
+    private String validateAllowedValue(String value, String fieldName, Set<String> allowedValues) {
+        String normalized = value.trim().toUpperCase();
+        if (!allowedValues.contains(normalized)) {
+            throw new IllegalArgumentException("Invalid " + fieldName.toLowerCase() + ".");
         }
         return normalized;
     }
