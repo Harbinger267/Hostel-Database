@@ -56,4 +56,3 @@ Seeded accounts from `sample_data.sql`:
 - Validates phone format
 - Validates booking status and academic year format
 - Validates positive numeric IDs
-
